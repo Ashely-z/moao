@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紫禁寻踪：蒯氏匠魂</title>
+    <style>
+        body {
+            font-family: 'SimSun', serif;
+            background: linear-gradient(to bottom, #8B4513, #D2B48C);
+            margin: 0;
+            padding: 20px;
+            color: #3E2723;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 252, 245, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 3px solid #5D4037;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(to bottom, #EFEBE9, #D7CCC8);
+            border-radius: 10px;
+            padding: 15px;
+            border: 2px solid #8D6E63;
+            min-width: 250px;
+        }
+        
+        .right-panel {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .panel-title {
+            color: #5D4037;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #8D6E63;
+        }
+        
+        .archive-list {
+            list-style-type: none;
+            padding: 0;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .archive-item {
+            background: #FFF3E0;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: 1px solid #FFB74D;
+        }
+        
+        .archive-item:hover {
+            background: #FFE0B2;
+            transform: translateX(3px);
+        }
+        
+        .archive-number {
+            font-weight: bold;
+            color: #5D4037;
+            display: inline-block;
+            width: 30px;
+        }
+        
+        .archive-title {
+            color: #6D4C41;
+            font-size: 0.9em;
+        }
+        
+        .welcome-screen {
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .welcome-title {
+            font-size: 3em;
+            color: #5D4037;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.2em;
+            color: #6D4C41;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .start-btn {
+            background: linear-gradient(to bottom, #8B4513, #6D4C41);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to bottom, #A1887F, #8D6E63);
+        }
+        
+        .intro-screen {
+            display: none;
+            padding: 30px;
+            background: linear-gradient(to bottom, #EFEBE9, #D7CCC8);
+            border-radius: 10px;
+            border: 2px solid #8D6E63;
+            margin-bottom: 20px;
+        }
+        
+        .intro-title {
+            color: #5D4037;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .intro-content {
+            line-height: 1.8;
+            color: #4E342E;
+            text-align: justify;
+            font-size: 1.1em;
+        }
+        
+        .continue-btn {
+            display: block;
+            margin: 20px auto 0;
+            background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .game-screen {
+            display: none;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #5D4037;
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-section {
+            background: linear-gradient(to bottom, #EFEBE9, #D7CCC8);
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #8D6E63;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .search-title {
+            color: #5D4037;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .search-input-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .search-input {
+            padding: 12px;
+            border: 2px solid #8D6E63;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            width: 300px;
+        }
+        
+        .search-btn {
+            padding: 12px 25px;
+            background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        .hint-btn {
+            padding: 12px 25px;
+            background: linear-gradient(to bottom, #2196F3, #1565C0);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        .search-btn, .hint-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-area {
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .error-message {
+            color: #F44336;
+            font-weight: bold;
+        }
+        
+        .success-message {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .hint-message {
+            color: #FF9800;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .clue-display {
+            background: linear-gradient(to bottom, #EFEBE9, #D7CCC8);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #8D6E63;
+            margin-bottom: 20px;
+        }
+        
+        .clue-header {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8D6E63;
+        }
+        
+        .clue-title {
+            font-size: 1.4em;
+            color: #5D4037;
+            margin: 0;
+        }
+        
+        .clue-number {
+            font-size: 1.1em;
+            color: #6D4C41;
+            margin: 5px 0;
+        }
+        
+        .clue-content {
+            line-height: 1.6;
+            color: #4E342E;
+            margin-bottom: 20px;
+        }
+        
+        .keyword-tracker {
+            background: linear-gradient(to bottom, #EFEBE9, #D7CCC8);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #8D6E63;
+            min-height: 150px;
+            position: relative;
+        }
+        
+        .tracker-title {
+            color: #5D4037;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        
+        .record-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+        
+        .record-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(to bottom, #66BB6A, #388E3C);
+        }
+        
+        .tracked-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            min-height: 50px;
+            border: 2px dashed #8D6E63;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            margin-top: 40px;
+        }
+        
+        .tracked-keyword {
+            background: linear-gradient(to bottom, #BBDEFB, #90CAF9);
+            padding: 8px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            border: 1px solid #64B5F6;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .keyword-text {
+            margin-right: 5px;
+        }
+        
+        .remove-keyword {
+            background: #F44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .remove-keyword:hover {
+            background: #D32F2F;
+        }
+        
+        .selected-text {
+            background-color: #FFF9C4;
+            border: 1px solid #FFB74D;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 20px;
+            color: #F44336;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* -------------------- 拼图弹窗样式（新增，不影响原有） -------------------- */
+        .puzzle-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+        }
+        .puzzle-container {
+            background: #f0f2f5;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 3px solid #2d3748;
+        }
+        .puzzle-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        .puzzle-tip {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+        .puzzle-box {
+            display: flex;
+            gap: 30px;
+        }
+        .puzzle-target {
+            width: 450px; height: 450px;
+            border: 3px solid #2d3748;
+            display: grid;
+            grid-template-columns: repeat(3, 150px);
+            grid-template-rows: repeat(3, 150px);
+            background: #fff;
+            position: relative;
+        }
+        .puzzle-pieces {
+            width: 450px; height: 450px;
+            border: 3px solid #718096;
+            background: #edf2f7;
+            position: relative;
+        }
+        .target-cell {
+            border: 1px dashed #a0aec0;
+            position: relative;
+        }
+        .piece {
+            width: 150px; height: 150px;
+            position: absolute;
+            cursor: pointer;
+            border: 1px solid #cbd5e0;
+            background-image: url('https://img1.qunarzz.com/travel/d9/1712/5c/7145323bf32063b5.jpg_r_480x360x95_ee88cc28.jpg');
+            background-size: 450px 450px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 10;
+        }
+        .piece:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            z-index: 20;
+        }
+        .puzzle-success {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #3182ce;
+            font-weight: bold;
+        }
+        .close-puzzle {
+            margin-top: 10px;
+            padding: 8px 20px;
+            background: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h3 class="panel-title">历史检索档案</h3>
+            <ul class="archive-list" id="archiveList"></ul>
+        </div>
+        
+        <div class="right-panel">
+            <div class="welcome-screen" id="welcomeScreen">
+                <h1 class="welcome-title">紫禁寻踪：蒯氏匠魂</h1>
+                <p class="welcome-subtitle">蒯氏家族理事会委托您调查先祖在明代宫廷建筑中的传奇经历。<br>通过输入关键词搜索档案，从档案中提取关键信息，逐步还原历史真相。</p>
+                <button class="start-btn" onclick="startIntro()">开始探秘</button>
+            </div>
+            
+            <div class="intro-screen" id="introScreen">
+                <h2 class="intro-title">前情引入</h2>
+                <div class="intro-content" id="introContent">
+                    <p>明代永乐年间，明成祖朱棣下令营建北京宫殿，这是一项前所未有的宏伟工程。为了完成这一浩大工程，朝廷从全国各地征调了无数能工巧匠。其中，一支来自苏州地区的工匠团队因其卓越的技艺而备受瞩目，他们被称为"香山帮"。</p>
+                    <p>在香山帮中，有一位年仅19岁的蒯姓青年，凭借其精湛的木工技艺和出色的建筑才能，很快在众多工匠中脱颖而出。这位名叫蒯祥的年轻工匠，不仅继承了家族世代相传的精湛技艺，更在紫禁城的营建过程中展现了非凡的才华。</p>
+                    <p>从承天门的建造开始，蒯祥参与了几乎所有的皇家建筑工程。他所掌握的核心技术——榫卯结构，使得复杂的木结构建筑无需使用钉子和铆钉即可稳固连接。这一技术不仅体现了中国传统建筑的精髓，也为紫禁城的千年屹立奠定了坚实基础。</p>
+                    <p>如今，蒯氏家族理事会希望借助您的智慧，通过查阅历史档案，重现先祖蒯祥的辉煌事迹，揭开那段尘封已久的历史真相。让我们一起踏上这段寻踪之旅，探寻蒯氏匠魂的传奇故事。</p>
+                </div>
+                <button class="continue-btn" onclick="startGame()">开始探秘</button>
+            </div>
+            
+            <div class="game-screen" id="gameScreen">
+                <div class="header">
+                    <h1>紫禁寻踪：蒯氏匠魂</h1>
+                </div>
+                
+                <div class="search-section">
+                    <h3 class="search-title">档案检索系统</h3>
+                    <div class="search-input-container">
+                        <input type="text" class="search-input" id="searchInput" placeholder="请输入关键词...">
+                        <button class="search-btn" onclick="searchArchive()">检索</button>
+                        <button class="hint-btn" onclick="showHint()">提示</button>
+                    </div>
+                    <div class="message-area">
+                        <div class="error-message" id="errorMessage"></div>
+                        <div class="success-message" id="successMessage"></div>
+                        <div class="hint-message" id="hintMessage"></div>
+                    </div>
+                </div>
+                
+                <div class="no-results" id="noResults">检索失败：未找到相关档案</div>
+                
+                <div class="clue-display" id="clueDisplay" style="display:none;">
+                    <div class="clue-header">
+                        <h3 class="clue-title" id="clueTitle"></h3>
+                        <p class="clue-number" id="clueNumber"></p>
+                    </div>
+                    <div class="clue-content" id="clueContent"></div>
+                </div>
+                
+                <div class="keyword-tracker">
+                    <h3 class="tracker-title">关键词记录</h3>
+                    <button class="record-btn" onclick="recordSelectedText()">记录</button>
+                    <div class="tracked-keywords" id="trackedKeywords"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- -------------------- 拼图弹窗（新增） -------------------- -->
+    <div class="puzzle-modal" id="puzzleModal">
+        <div class="puzzle-container">
+            <div class="puzzle-title">🧩 解锁线索12 · 完成拼图</div>
+            <div class="puzzle-tip">点击旋转 → 拖动放置 → 全部正确即可解锁</div>
+            <div class="puzzle-box">
+                <div class="puzzle-target" id="targetBoard"></div>
+                <div class="puzzle-pieces" id="piecesBoard"></div>
+            </div>
+            <div class="puzzle-success" id="puzzleSuccessText" style="display:none;">✅ 拼图完成！已解锁线索12</div>
+            <button class="close-puzzle" id="closePuzzleBtn" style="display:none;">关闭并查看线索</button>
+        </div>
+    </div>
+
+    <script>
+        // 游戏数据（完全不变）
+        const archives = [
+            {number:0,title:"前情引入",content:"明代永乐年间，明成祖朱棣下令营建北京宫殿，这是一项前所未有的宏伟工程。为了完成这一浩大工程，朝廷从全国各地征调了无数能工巧匠。其中，一支来自苏州地区的工匠团队因其卓越的技艺而备受瞩目，他们被称为'香山帮'。\n\n在香山帮中，有一位年仅19岁的蒯姓青年，凭借其精湛的木工技艺和出色的建筑才能，很快在众多工匠中脱颖而出。这位名叫蒯祥的年轻工匠，不仅继承了家族世代相传的精湛技艺，更在紫禁城的营建过程中展现了非凡的才华。\n\n从承天门的建造开始，蒯祥参与了几乎所有的皇家建筑工程。他所掌握的核心技术——榫卯结构，使得复杂的木结构建筑无需使用钉子和铆钉即可稳固连接。这一技术不仅体现了中国传统建筑的精髓，也为紫禁城的千年屹立奠定了坚实基础。\n\n如今，蒯氏家族理事会希望借助您的智慧，通过查阅历史档案，重现先祖蒯祥的辉煌事迹，揭开那段尘封已久的历史真相。让我们一起踏上这段寻踪之旅，探寻蒯氏匠魂的传奇故事。",keywords:["香山帮","蒯祥","榫卯结构"],nextKeywords:["蒯氏家族","理事会","委托函"]},
+            {number:1,title:"蒯氏家族理事会委托函",content:"本理事会近期在修缮宗祠时，发现族谱中关于明代的记载存在严重断层。据族内世代口传，先祖曾凭借精湛的木工技艺，被征召入京，参与过皇家宫殿的营建工程。然而，因年代久远且缺乏文字佐证，此说法至今未能得到证实。\n\n我们恳请专业调查人员介入此事，通过深入调查明代宫廷建筑的历史档案，寻觅我方先祖可能留下的任何痕迹，以助我们续写这段中断的家族历史。若蒙相助，成功之日，我方定当以丰厚酬金，聊表谢忱。\n\n此委托函由蒯氏家族理事会正式发出，旨在寻求专业的历史研究者协助完成家族史的补遗工作。",keywords:["蒯氏家族","理事会","委托函"],nextKeywords:["征召","宫殿","技艺"]},
+            {number:2,title:"明代匠户制度档案",content:"明代实行严格的匠户制度，将工匠编入专门的匠籍，世代相袭。工匠们按照地域和技艺特长被组织起来，其中最著名的工匠团体来自苏州地区。\n\n这个工匠团体以其精湛的木工技艺闻名于世，成为明代皇家建筑工程的主要技术力量。根据史料记载，这个工匠团体在明代宫廷建筑营造中发挥了重要作用，其技艺传承至今仍被世人称道。\n\n征召这些技艺精湛的工匠参与宫殿营建，是明代朝廷的一项重要决策，这些工匠凭借其卓越的技艺为明代宫殿的建造做出了巨大贡献。",keywords:["征召","宫殿","技艺"],nextKeywords:["苏州","工匠","香山帮"]},
+            {number:3,title:"香山帮工匠名录",content:"香山帮工匠团体中，有一位少年天才在永乐年间崭露头角。他出身于工匠世家，自幼跟随父辈学习建筑技艺，年少时便展现出非凡的天赋。\n\n这位青年与明代著名工匠藏海同姓，其家族在香山帮中具有重要地位。根据地方志记载，这个姓氏在明代苏州地区属于罕见姓氏，其发音与'快'字相同。苏州地区的工匠们技艺精湛，尤其是木工技艺，为香山帮赢得了盛誉。\n\n苏州地区的工匠团体在明代宫廷建筑中发挥了重要作用，他们的技艺传承至今仍被后世称颂。",keywords:["苏州","工匠","香山帮"],nextKeywords:["蒯","少年","永乐年间"]},
+            {number:4,title:"蒯氏家族档案",content:"蒯氏家族在明代苏州地区属于著名的工匠世家。据家谱记载，蒯祥之父蒯福也是技艺精湛的工匠。\n\n蒯氏父子两代人均参与了明代宫廷建筑的营建工作，这在当时的匠人中极为罕见。蒯祥自幼便受到良好的技艺传承，为其日后在京城的建筑事业打下了坚实基础。\n\n这位少年工匠在永乐年间声名鹊起，成为明代建筑史上的一颗璀璨明星。",keywords:["蒯","少年","永乐年间"],nextKeywords:["家族","技艺","蒯祥"]},
+            {number:5,title:"永乐朝宫廷工程记录",content:"永乐十五年，明成祖朱棣正式下诏营建北京宫殿，从全国各地征调工匠。\n\n根据《明实录》记载，当年有一位19岁的蒯姓青年工匠应召入京，参与紫禁城的营建工程。这份诏令标志着明代最大规模的建筑工程正式启动，也改变了这位年轻工匠的命运轨迹。\n\n蒯氏家族的技艺在明代宫廷工程中发挥了重要作用，这位青年工匠的技艺更是得到了皇帝的认可。",keywords:["家族","技艺","蒯祥"],nextKeywords:["1417","应召","北京"]},
+            {number:6,title:"紫禁城工程日志",content:"紫禁城营建工程规模宏大，需要大量技艺精湛的工匠。\n\n这位年轻的蒯姓工匠凭借其独特的技艺迅速在众多工匠中脱颖而出，成为香山帮的领军人物。他在施工中展现出非凡的木工技术，能够精准计算木材用量，巧妙设计建筑结构，其核心技术让复杂的木结构建筑无需使用钉子和铆钉即可稳固连接。\n\n公元1417年，这位工匠应召来到北京，开始了他辉煌的宫廷建筑生涯。",keywords:["1417","应召","北京"],nextKeywords:["技术","木工","结构"]},
+            {number:7,title:"北京城门建设档案",content:"在紫禁城营建过程中，这位蒯姓工匠主持设计并建造了承天门，这座建筑后来演变为今天的天安门。\n\n承天门作为皇城的正门，其设计体现了明代建筑的最高水平。根据工程记录，承天门的建造过程十分顺利，其完美的设计和精湛的工艺得到了工程总监的认可。\n\n这位工匠的技术水平令人叹为观止，尤其是在木工方面展现出了超凡的能力，他设计的建筑结构坚固耐用。",keywords:["技术","木工","结构"],nextKeywords:["承天门","设计","建造"]},
+            {number:8,title:"永乐朝宫廷赏赐记录",content:"承天门竣工后，明成祖朱棣亲自视察，对建筑的工艺水平赞不绝口。\n\n据《明史》记载，皇帝特别嘉奖了负责设计的蒯姓工匠，称赞他的技艺堪比古代著名的工匠祖师。这个称号不仅代表了皇帝对工匠个人技艺的认可，也体现了明代宫廷对工匠精神的尊重。\n\n承天门的设计和建造过程体现了明代建筑工艺的巅峰，其建造技术令人惊叹。",keywords:["承天门","设计","建造"],nextKeywords:["工匠","技艺","祖师"]},
+            {number:9,title:"宫廷画师技艺记录",content:"这位蒯姓工匠不仅在木工技艺上造诣深厚，还精通绘画。\n\n根据宫廷画师的记载，他拥有一种独特的绘画技能，能够同时用双手握笔，在同一根柱子上绘制图案。这种绝技让他在设计建筑装饰时能够精准把握对称性和艺术效果，成为他个人技艺的标志性特征。\n\n宫廷中对工匠技艺的推崇达到了极高的程度，许多工匠都被尊称为祖师级人物。",keywords:["工匠","技艺","祖师"],nextKeywords:["技能","绘画","双手"]},
+            {number:10,title:"蒯氏家族工匠传承记录",content:"蒯姓工匠的技艺并非一蹴而就，而是家族世代传承的结果。\n\n虽然紫禁城始建时他尚年轻，但他继承了父亲在宫廷工程中的重要职位。这个职位是专门负责管理木工工匠的首领，在明代宫廷建筑工程中具有举足轻重的地位，通常由技艺最精湛的工匠担任。\n\n这种独特的绘画技能和双手操作能力成为了蒯氏家族的独门绝技。",keywords:["技能","绘画","双手"],nextKeywords:["职位","管理","木工"]},
+            {number:11,title:"明代工匠户籍档案",content:"根据明代匠籍制度的户籍档案记载，蒯氏家族在苏州地区属于著名的工匠世家。\n\n档案中明确记录了蒯氏家族三代工匠的名字，其中蒯祥的父亲在永乐朝就已经是宫廷工程的重要工匠。这位父亲在明代宫廷建筑史上也占有一席之地，他的技艺为儿子后来的成就奠定了坚实基础。\n\n这个职位涉及管理木工工匠团队，是宫廷工程中不可或缺的重要角色。",keywords:["职位","管理","木工"],nextKeywords:["蒯福","父亲","宫廷"]},
+            {number:12,title:"紫禁城核心建筑施工记录",content:"除了承天门之外，这位蒯姓工匠还负责兴建了紫禁城中最核心的建筑群。\n\n这个建筑群包括三座最重要的宫殿，它们是皇帝处理朝政和举行重大典礼的场所。这三座宫殿的建造体现了明代建筑的最高水平，其规模和工艺都代表了当时世界上最先进的建筑技术。\n\n蒯福作为蒯祥的父亲，在宫廷中也有着显赫的地位和重要的贡献。",keywords:["蒯福","父亲","宫廷"],nextKeywords:["宫殿","核心","三座","天安门"]},
+            {number:13,title:"明代官方史书记录",content:"明代官方史书记载，从正统年间开始，蒯姓工匠参与了几乎所有重要的宫廷建筑工程。\n\n史书中有明确记载：\"自正统以来，凡百营造，祥无不在。\"这句话成为了证明这位工匠在明代建筑史上重要地位的最直接证据，也为我们确认其历史贡献提供了权威依据。\n\n这三座核心宫殿构成了紫禁城的主体，是明代宫廷权力的象征。",keywords:["宫殿","核心","三座"],nextKeywords:["祥","正统","营造"]},
+            {number:14,title:"明代宫廷画作考证报告",content:"国家博物院收藏的《明宫城图》是研究明代宫廷建筑的重要资料。\n\n据专家考证，这幅画作中站在宫殿群前面的人物正是蒯姓工匠。这幅画作为我们提供了这位历史人物的视觉形象，是研究其生平的重要图像资料。\n\n史书中对蒯祥在正统年间以后的营造活动有着详细记录，证明了他的重要地位。",keywords:["祥","正统","营造"],nextKeywords:["明宫城图","画作","人物"]},
+            {number:15,title:"传统建筑技艺保护档案",content:"2009年，联合国教科文组织将中国传统建筑营造技艺列入人类非物质文化遗产代表作名录。\n\n其中，香山帮传统建筑营造技艺作为重要组成部分获得了国际认可。这项认定不仅是对传统技艺的保护，也是对蒯氏家族等工匠世家历史贡献的现代肯定。\n\n《明宫城图》这幅珍贵的画作中描绘了明代宫廷建筑的壮丽景象，其中的人物形象可能就是蒯祥本人。",keywords:["明宫城图","画作","人物"],nextKeywords:["名录","技艺","认定"]},
+            {number:16,title:"蒯祥生平考证实录",content:"综合所有历史档案和考证资料，我们可以确认这位参与营建北京宫殿的蒯姓工匠的全名。\n\n他的生平事迹贯穿了明代永乐至成化年间，是明代最杰出的建筑师之一。蒯祥不仅参与了紫禁城的营建，还在后来的宫廷工程中发挥了重要作用，其技艺和贡献被后世永久铭记。\n\n这项技艺被列入国家级名录，得到了国际社会的广泛认定和保护。",keywords:["名录","技艺","认定"],nextKeywords:["蒯祥","建筑师","宫廷"]},
+            {number:17,title:"蒯祥最终档案",content:"蒯祥，明代杰出的建筑师，被誉为'蒯鲁班'。\n\n他的一生见证了紫禁城的诞生，从承天门的建造到后来的多次重建，他始终是宫廷建筑的核心人物。蒯祥的技艺和贡献不仅体现在建筑本身，更在于他对传统建筑技艺的传承和发展，为中国古建筑史留下了浓墨重彩的一笔。\n\n作为一代宫廷建筑师，蒯祥在中国古代建筑史上享有崇高的地位。",keywords:["蒯祥","建筑师","宫廷"],nextKeywords:[]}
+        ];
+
+        // 游戏状态（不变）
+        let gameState = {
+            trackedKeywords: [],
+            currentHint: null,
+            retrievedArchives: [],
+            currentArchiveIndex: 0,
+            selectedText: null,
+            puzzleUnlocked: false // 新增：标记线索12是否解锁
+        };
+
+        // 原有函数完全不变
+        function startIntro() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('introScreen').style.display = 'block';
+        }
+        function startGame() {
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'block';
+            showArchive(archives[0]);
+            gameState.retrievedArchives.push({...archives[0]});
+            updateArchiveList();
+        }
+
+        // -------------------- 核心改动：搜索档案（拦截第12号） --------------------
+        function searchArchive() {
+            const searchInput = document.getElementById('searchInput');
+            const keyword = searchInput.value.trim();
+            if (!keyword) { showMessage('请输入关键词', 'error'); return; }
+            const matchedArchive = findArchiveByKeyword(keyword);
+            if (matchedArchive) {
+                // 拦截：如果是12号且未解锁，打开拼图
+                if (matchedArchive.number === 12 && !gameState.puzzleUnlocked) {
+                    openPuzzleModal(); // 打开拼图
+                    searchInput.value = '';
+                    return;
+                }
+                if (!gameState.retrievedArchives.some(a => a.number === matchedArchive.number)) {
+                    gameState.retrievedArchives.push({...matchedArchive});
+                    updateArchiveList();
+                }
+                showArchive(matchedArchive);
+                hideNoResults();
+                searchInput.value = '';
+                gameState.currentHint = null;
+            } else {
+                showNoResults(); hideClueDisplay();
+                showMessage('检索失败：未找到相关档案', 'error');
+            }
+        }
+
+        // 其余原有函数完全不变
+        function findArchiveByKeyword(keyword) {
+            const clueTitle = document.getElementById('clueTitle').textContent;
+            const currentArchive = archives.find(a => a.title === clueTitle);
+            if (currentArchive) {
+                if (currentArchive.nextKeywords && currentArchive.nextKeywords.some(k => k.toLowerCase().includes(keyword.toLowerCase()))) {
+                    const next = archives[currentArchive.number + 1];
+                    if (next) return next;
+                }
+            }
+            return null;
+        }
+        function showArchive(archive) {
+            document.getElementById('clueTitle').textContent = archive.title;
+            document.getElementById('clueNumber').textContent = '档案编号：' + archive.number.toString().padStart(2, '0');
+            document.getElementById('clueContent').innerHTML = archive.content.replace(/\n/g, '<br>');
+            document.getElementById('clueDisplay').style.display = 'block';
+            document.getElementById('noResults').style.display = 'none';
+            showMessage('找到相关档案：' + archive.title, 'success');
+        }
+        function showNoResults() { document.getElementById('noResults').style.display = 'block'; document.getElementById('clueDisplay').style.display = 'none'; }
+        function hideNoResults() { document.getElementById('noResults').style.display = 'none'; }
+        function hideClueDisplay() { document.getElementById('clueDisplay').style.display = 'none'; }
+        function showHint() {
+            const clueDisplay = document.getElementById('clueDisplay');
+            if (clueDisplay.style.display === 'none') { showMessage('请先检索到档案后再查看提示', 'error'); return; }
+            const clueTitle = document.getElementById('clueTitle').textContent;
+            const currentArchive = archives.find(a => a.title === clueTitle);
+            if (currentArchive && currentArchive.nextKeywords && currentArchive.nextKeywords.length > 0) {
+                const lines = currentArchive.content.split('\n');
+                let hints = [];
+                currentArchive.nextKeywords.forEach((kw, i) => {
+                    let idx = -1;
+                    for(let j=0;j<lines.length;j++){ if(lines[j].toLowerCase().includes(kw.toLowerCase())){ idx=j; break; } }
+                    if(idx !== -1){
+                        let s = Math.max(0, idx-1), e = Math.min(lines.length-1, idx+3);
+                        if(e-s<2) e = s+2; if(e-s>4) e = idx+2;
+                        hints.push(`提示词${i+1}在第${s+1}~${e+1}行`);
+                    } else hints.push(`提示词${i+1}在全文中`);
+                });
+                showMessage(hints.join(', '), 'hint');
+            } else showMessage('已完成全部档案检索', 'hint');
+        }
+        function addToTrackedKeywords(kw) {
+            if(!gameState.trackedKeywords.includes(kw)){
+                gameState.trackedKeywords.push(kw); updateTrackedKeywordsDisplay();
+            }
+        }
+        function removeTrackedKeyword(kw) {
+            gameState.trackedKeywords = gameState.trackedKeywords.filter(k=>k!==kw); updateTrackedKeywordsDisplay();
+        }
+        function updateTrackedKeywordsDisplay() {
+            const c = document.getElementById('trackedKeywords'); c.innerHTML = '';
+            gameState.trackedKeywords.forEach(kw=>{
+                const el = document.createElement('div'); el.className='tracked-keyword';
+                const t = document.createElement('span'); t.className='keyword-text'; t.textContent=kw;
+                const b = document.createElement('button'); b.className='remove-keyword'; b.textContent='×'; b.onclick=()=>removeTrackedKeyword(kw);
+                el.appendChild(t); el.appendChild(b); c.appendChild(el);
+            });
+        }
+        function recordSelectedText() {
+            const s = window.getSelection().toString().trim();
+            if(s){ addToTrackedKeywords(s); showMessage(`已记录: ${s}`,'success');
+            }else{ showMessage('请先选择要记录的文本','error'); }
+        }
+        function showMessage(t, type) {
+            const e=document.getElementById('errorMessage'),s=document.getElementById('successMessage'),h=document.getElementById('hintMessage');
+            e.textContent='';s.textContent='';h.textContent='';
+            if(type==='error')e.textContent=t; else if(type==='success')s.textContent=t; else if(type==='hint')h.textContent=t;
+        }
+        function updateArchiveList() {
+            const l=document.getElementById('archiveList'); l.innerHTML='';
+            gameState.retrievedArchives.forEach(a=>{
+                const li=document.createElement('li'); li.className='archive-item'; li.onclick=()=>{
+                    if(a.number===12 && !gameState.puzzleUnlocked){ openPuzzleModal(); return; }
+                    showArchive(a);
+                };
+                li.innerHTML=`<span class="archive-number">${a.number.toString().padStart(2,'0')}</span><span class="archive-title">${a.title}</span>`;
+                l.appendChild(li);
+            });
+        }
+
+        // -------------------- 拼图小游戏逻辑（完全使用你提供的代码） --------------------
+        const PIECE_SIZE = 150; const GRID = 3;
+        const IMG_URL = "https://img1.qunarzz.com/travel/d9/1712/5c/7145323bf32063b5.jpg_r_480x360x95_ee88cc28.jpg";
+        let pieces = [];
+        let puzzleModal = document.getElementById("puzzleModal");
+        let puzzleSuccessText = document.getElementById("puzzleSuccessText");
+        let closePuzzleBtn = document.getElementById("closePuzzleBtn");
+
+        function openPuzzleModal() {
+            puzzleModal.style.display = "flex";
+            initPuzzle();
+        }
+        function closePuzzleModal() {
+            puzzleModal.style.display = "none";
+        }
+
+        function initPuzzle() {
+            puzzleSuccessText.style.display = "none";
+            closePuzzleBtn.style.display = "none";
+            const target = document.getElementById("targetBoard");
+            const piecesBox = document.getElementById("piecesBoard");
+            target.innerHTML = ""; piecesBox.innerHTML = ""; pieces = [];
+            for(let i=0;i<9;i++){
+                const cell=document.createElement("div"); cell.className="target-cell"; cell.dataset.cellIndex=i;
+                cell.ondragover=e=>e.preventDefault(); cell.ondrop=dropPiece; target.appendChild(cell);
+            }
+            let idx=0;
+            for(let row=0;row<3;row++){
+                for(let col=0;col<3;col++){
+                    const p=document.createElement("div"); p.className="piece"; p.dataset.pieceIndex=idx; p.draggable=true;
+                    p.style.backgroundPosition=`-${col*PIECE_SIZE}px -${row*PIECE_SIZE}px`;
+                    p.onclick=()=>rotate(p); p.ondragstart=dragStart; p.ondragend=dragEnd;
+                    pieces.push(p); piecesBox.appendChild(p); idx++;
+                }
+            }
+            randomRotateAll(); randomPosition();
+        }
+        function randomRotateAll() {
+            pieces.forEach(p=>{
+                const d=[0,90,180,270][Math.floor(Math.random()*4)];
+                p.dataset.rot=d; p.style.transform=`rotate(${d}deg)`;
+            });
+        }
+        function randomPosition() {
+            const b=document.getElementById("piecesBoard");
+            const arr=[...pieces].sort(()=>Math.random()-0.5);
+            arr.forEach((p,i)=>{
+                const x=(i%3)*PIECE_SIZE; const y=Math.floor(i/3)*PIECE_SIZE;
+                p.style.left=x+"px"; p.style.top=y+"px"; p.style.position="absolute";
+                b.appendChild(p);
+            });
+        }
+        function rotate(p) {
+            let r=Number(p.dataset.rot||0); r=(r+90)%360;
+            p.dataset.rot=r; p.style.transform=`rotate(${r}deg)`; checkWin();
+        }
+        function dragStart(e) {
+            const p=e.target; e.dataTransfer.setData("pieceIndex",p.dataset.pieceIndex);
+            p.dataset.origLeft=p.style.left; p.dataset.origTop=p.style.top;
+        }
+        function dropPiece(e) {
+            e.preventDefault(); const cell=e.target.closest(".target-cell"); if(!cell)return;
+            const idx=e.dataTransfer.getData("pieceIndex"); const p=pieces[idx];
+            cell.appendChild(p); p.style.left="0px"; p.style.top="0px"; p.style.position="relative";
+            checkWin();
+        }
+        function dragEnd(e) {
+            const p=e.target; const parent=p.parentElement;
+            if(!parent.matches(".target-cell")&&!parent.matches(".puzzle-pieces")){
+                const b=document.getElementById("piecesBoard");
+                b.appendChild(p); p.style.left=p.dataset.origLeft; p.style.top=p.dataset.origTop; p.style.position="absolute";
+            }
+            checkWin();
+        }
+        function checkWin() {
+            let ok=true;
+            document.querySelectorAll(".target-cell").forEach((cell,i)=>{
+                const p=cell.querySelector(".piece");
+                if(!p||Number(p.dataset.pieceIndex)!==i||Number(p.dataset.rot)!==0)ok=false;
+            });
+            if(ok){
+                puzzleSuccessText.style.display = "block";
+                closePuzzleBtn.style.display = "inline-block";
+                gameState.puzzleUnlocked = true; // 解锁线索12
+                // 自动加入档案列表
+                if(!gameState.retrievedArchives.some(a=>a.number===12)){
+                    gameState.retrievedArchives.push({...archives[12]});
+                    updateArchiveList();
+                }
+            }
+        }
+
+        closePuzzleBtn.onclick = function() {
+            closePuzzleModal();
+            showArchive(archives[12]); // 显示线索12
+        };
+
+        window.onload = function() {
+            document.getElementById('gameScreen').style.display = 'none';
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('searchInput').addEventListener('keypress',e=>{ if(e.key==='Enter')searchArchive(); });
+        };
+    </script>
+</body>
+</html>
